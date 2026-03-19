@@ -40,7 +40,11 @@ public class TodoTaskVO {
     /**
      * 当前任务
      */
-    private String currTask;
+    private String taskName;
+    /**
+     * 任务标识
+     */
+    private String taskKey;
     /**
      * 创建时间
      */

@@ -2,91 +2,91 @@
 <definitions xmlns="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:flowable="http://flowable.org/bpmn" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:omgdc="http://www.omg.org/spec/DD/20100524/DC" xmlns:omgdi="http://www.omg.org/spec/DD/20100524/DI" typeLanguage="http://www.w3.org/2001/XMLSchema" expressionLanguage="http://www.w3.org/1999/XPath" targetNamespace="http://www.flowable.org/processdef" exporter="Flowable Open Source Modeler" exporterVersion="6.8.1">
   <process id="leave" name="离职申请" isExecutable="true">
     <documentation>离职申请</documentation>
-    <startEvent id="startEvent1" name="发起申请" flowable:formFieldValidation="true"></startEvent>
-    <exclusiveGateway id="sid-D8D0BAC8-A9DA-446C-BB74-B901D63E33AC" name="职级"></exclusiveGateway>
-    <sequenceFlow id="sid-06E9C04F-525B-4A4B-AA53-BFB0ADABF149" sourceRef="startEvent1" targetRef="sid-D8D0BAC8-A9DA-446C-BB74-B901D63E33AC"></sequenceFlow>
-    <userTask id="sid-B5ACA725-F253-4690-956A-CCBE9FD991E4" name="主管审批" flowable:candidateGroups="zhuguan" flowable:formFieldValidation="true"></userTask>
-    <userTask id="sid-5D6A518D-E13C-446B-9ABB-FADCE1C04D18" name="总监审批" flowable:assignee="zongjian" flowable:formFieldValidation="true">
+    <startEvent id="startEvent1" name="发起申请" flowable:formFieldValidation="true"/>
+    <exclusiveGateway id="sid-D8D0BAC8-A9DA-446C-BB74-B901D63E33AC" name="职级"/>
+    <sequenceFlow id="sid-06E9C04F-525B-4A4B-AA53-BFB0ADABF149" sourceRef="startEvent1" targetRef="sid-D8D0BAC8-A9DA-446C-BB74-B901D63E33AC"/>
+    <userTask id="supervisor" name="主管审批" flowable:candidateGroups="zhuguan" flowable:formFieldValidation="true"/>
+    <userTask id="director" name="总监审批" flowable:assignee="zongjian" flowable:formFieldValidation="true">
       <extensionElements>
         <modeler:initiator-can-complete xmlns:modeler="http://flowable.org/modeler"><![CDATA[false]]></modeler:initiator-can-complete>
       </extensionElements>
     </userTask>
-    <serviceTask id="sid-A8849F6D-0DD5-4FD6-9BB1-6C6AA65E5608" name="发送邮件" flowable:class="org.example.flowable.delegate.EmailDelegate"></serviceTask>
-    <intermediateThrowEvent id="sid-C864D5FB-960D-4920-A92E-32FA5DB1798F"></intermediateThrowEvent>
-    <sequenceFlow id="sid-677FF888-CAE0-4FD9-ADDC-3F528A6998A5" sourceRef="sid-A8849F6D-0DD5-4FD6-9BB1-6C6AA65E5608" targetRef="sid-C864D5FB-960D-4920-A92E-32FA5DB1798F"></sequenceFlow>
-    <sequenceFlow id="sid-0DB767DD-C45E-43EA-A9F9-B47B9C58E11A" sourceRef="sid-5D6A518D-E13C-446B-9ABB-FADCE1C04D18" targetRef="sid-A8849F6D-0DD5-4FD6-9BB1-6C6AA65E5608"></sequenceFlow>
-    <exclusiveGateway id="sid-D1851168-D350-4FBE-96EA-F26B71430799" name="批准"></exclusiveGateway>
-    <sequenceFlow id="sid-4C880B58-5CD4-463D-8012-690AAC4D86EB" sourceRef="sid-B5ACA725-F253-4690-956A-CCBE9FD991E4" targetRef="sid-D1851168-D350-4FBE-96EA-F26B71430799"></sequenceFlow>
-    <sequenceFlow id="sid-24DCA8AF-8947-4366-B320-616688250A89" name="N" sourceRef="sid-D1851168-D350-4FBE-96EA-F26B71430799" targetRef="sid-5D6A518D-E13C-446B-9ABB-FADCE1C04D18">
+    <serviceTask id="sid-A8849F6D-0DD5-4FD6-9BB1-6C6AA65E5608" name="发送邮件" flowable:class="org.example.flowable.delegate.EmailDelegate"/>
+    <intermediateThrowEvent id="sid-C864D5FB-960D-4920-A92E-32FA5DB1798F"/>
+    <sequenceFlow id="sid-677FF888-CAE0-4FD9-ADDC-3F528A6998A5" sourceRef="sid-A8849F6D-0DD5-4FD6-9BB1-6C6AA65E5608" targetRef="sid-C864D5FB-960D-4920-A92E-32FA5DB1798F"/>
+    <sequenceFlow id="sid-0DB767DD-C45E-43EA-A9F9-B47B9C58E11A" sourceRef="director" targetRef="sid-A8849F6D-0DD5-4FD6-9BB1-6C6AA65E5608"/>
+    <exclusiveGateway id="sid-D1851168-D350-4FBE-96EA-F26B71430799" name="批准"/>
+    <sequenceFlow id="sid-4C880B58-5CD4-463D-8012-690AAC4D86EB" sourceRef="supervisor" targetRef="sid-D1851168-D350-4FBE-96EA-F26B71430799"/>
+    <sequenceFlow id="sid-24DCA8AF-8947-4366-B320-616688250A89" name="N" sourceRef="sid-D1851168-D350-4FBE-96EA-F26B71430799" targetRef="director">
       <conditionExpression xsi:type="tFormalExpression"><![CDATA[${approve==false}]]></conditionExpression>
     </sequenceFlow>
     <sequenceFlow id="sid-92458A76-FE26-4403-911F-FDBF1B5D9172" name="Y" sourceRef="sid-D1851168-D350-4FBE-96EA-F26B71430799" targetRef="sid-C864D5FB-960D-4920-A92E-32FA5DB1798F">
       <conditionExpression xsi:type="tFormalExpression"><![CDATA[${approve==true}]]></conditionExpression>
     </sequenceFlow>
-    <sequenceFlow id="sid-080E9F86-2036-4D9A-A83B-835858202832" name="1" sourceRef="sid-D8D0BAC8-A9DA-446C-BB74-B901D63E33AC" targetRef="sid-B5ACA725-F253-4690-956A-CCBE9FD991E4">
+    <sequenceFlow id="sid-080E9F86-2036-4D9A-A83B-835858202832" name="1" sourceRef="sid-D8D0BAC8-A9DA-446C-BB74-B901D63E33AC" targetRef="supervisor">
       <conditionExpression xsi:type="tFormalExpression"><![CDATA[${level<=1}]]></conditionExpression>
     </sequenceFlow>
-    <sequenceFlow id="sid-308FA149-9364-4C68-A392-D7EAA5167EA4" name="2+" sourceRef="sid-D8D0BAC8-A9DA-446C-BB74-B901D63E33AC" targetRef="sid-5D6A518D-E13C-446B-9ABB-FADCE1C04D18">
+    <sequenceFlow id="sid-308FA149-9364-4C68-A392-D7EAA5167EA4" name="2+" sourceRef="sid-D8D0BAC8-A9DA-446C-BB74-B901D63E33AC" targetRef="director">
       <conditionExpression xsi:type="tFormalExpression"><![CDATA[${level>1}]]></conditionExpression>
     </sequenceFlow>
   </process>
   <bpmndi:BPMNDiagram id="BPMNDiagram_leave">
     <bpmndi:BPMNPlane bpmnElement="leave" id="BPMNPlane_leave">
       <bpmndi:BPMNShape bpmnElement="startEvent1" id="BPMNShape_startEvent1">
-        <omgdc:Bounds height="30.0" width="30.0" x="90.0" y="150.0"></omgdc:Bounds>
+        <omgdc:Bounds height="30.0" width="30.0" x="90.0" y="150.0"/>
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape bpmnElement="sid-D8D0BAC8-A9DA-446C-BB74-B901D63E33AC" id="BPMNShape_sid-D8D0BAC8-A9DA-446C-BB74-B901D63E33AC">
-        <omgdc:Bounds height="40.0" width="40.0" x="225.0" y="145.0"></omgdc:Bounds>
+        <omgdc:Bounds height="40.0" width="40.0" x="225.0" y="145.0"/>
       </bpmndi:BPMNShape>
-      <bpmndi:BPMNShape bpmnElement="sid-B5ACA725-F253-4690-956A-CCBE9FD991E4" id="BPMNShape_sid-B5ACA725-F253-4690-956A-CCBE9FD991E4">
-        <omgdc:Bounds height="80.0" width="100.0" x="360.0" y="45.0"></omgdc:Bounds>
+      <bpmndi:BPMNShape bpmnElement="supervisor" id="BPMNShape_sid-B5ACA725-F253-4690-956A-CCBE9FD991E4">
+        <omgdc:Bounds height="80.0" width="100.0" x="360.0" y="45.0"/>
       </bpmndi:BPMNShape>
-      <bpmndi:BPMNShape bpmnElement="sid-5D6A518D-E13C-446B-9ABB-FADCE1C04D18" id="BPMNShape_sid-5D6A518D-E13C-446B-9ABB-FADCE1C04D18">
-        <omgdc:Bounds height="80.00000000000003" width="100.0" x="525.0" y="224.99999999999997"></omgdc:Bounds>
+      <bpmndi:BPMNShape bpmnElement="director" id="BPMNShape_sid-5D6A518D-E13C-446B-9ABB-FADCE1C04D18">
+        <omgdc:Bounds height="80.00000000000003" width="100.0" x="525.0" y="224.99999999999997"/>
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape bpmnElement="sid-A8849F6D-0DD5-4FD6-9BB1-6C6AA65E5608" id="BPMNShape_sid-A8849F6D-0DD5-4FD6-9BB1-6C6AA65E5608">
-        <omgdc:Bounds height="80.0" width="100.0" x="720.0" y="225.0"></omgdc:Bounds>
+        <omgdc:Bounds height="80.0" width="100.0" x="720.0" y="225.0"/>
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape bpmnElement="sid-C864D5FB-960D-4920-A92E-32FA5DB1798F" id="BPMNShape_sid-C864D5FB-960D-4920-A92E-32FA5DB1798F">
-        <omgdc:Bounds height="30.0" width="30.0" x="915.0" y="70.0"></omgdc:Bounds>
+        <omgdc:Bounds height="30.0" width="30.0" x="915.0" y="70.0"/>
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape bpmnElement="sid-D1851168-D350-4FBE-96EA-F26B71430799" id="BPMNShape_sid-D1851168-D350-4FBE-96EA-F26B71430799">
-        <omgdc:Bounds height="40.0" width="40.0" x="555.0" y="65.0"></omgdc:Bounds>
+        <omgdc:Bounds height="40.0" width="40.0" x="555.0" y="65.0"/>
       </bpmndi:BPMNShape>
       <bpmndi:BPMNEdge bpmnElement="sid-24DCA8AF-8947-4366-B320-616688250A89" id="BPMNEdge_sid-24DCA8AF-8947-4366-B320-616688250A89" flowable:sourceDockerX="20.5" flowable:sourceDockerY="20.5" flowable:targetDockerX="50.0" flowable:targetDockerY="40.000000000000014">
-        <omgdi:waypoint x="575.4469273743017" y="104.49761306532662"></omgdi:waypoint>
-        <omgdi:waypoint x="575.1112813370473" y="224.99999999999997"></omgdi:waypoint>
+        <omgdi:waypoint x="575.4469273743017" y="104.49761306532662"/>
+        <omgdi:waypoint x="575.1112813370473" y="224.99999999999997"/>
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge bpmnElement="sid-0DB767DD-C45E-43EA-A9F9-B47B9C58E11A" id="BPMNEdge_sid-0DB767DD-C45E-43EA-A9F9-B47B9C58E11A" flowable:sourceDockerX="50.0" flowable:sourceDockerY="40.000000000000014" flowable:targetDockerX="50.0" flowable:targetDockerY="40.0">
-        <omgdi:waypoint x="624.9499999999803" y="265.0"></omgdi:waypoint>
-        <omgdi:waypoint x="720.0" y="265.0"></omgdi:waypoint>
+        <omgdi:waypoint x="624.9499999999803" y="265.0"/>
+        <omgdi:waypoint x="720.0" y="265.0"/>
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge bpmnElement="sid-308FA149-9364-4C68-A392-D7EAA5167EA4" id="BPMNEdge_sid-308FA149-9364-4C68-A392-D7EAA5167EA4" flowable:sourceDockerX="20.0" flowable:sourceDockerY="20.0" flowable:targetDockerX="50.0" flowable:targetDockerY="40.000000000000014">
-        <omgdi:waypoint x="245.0" y="184.94003496503495"></omgdi:waypoint>
-        <omgdi:waypoint x="245.0" y="265.0"></omgdi:waypoint>
-        <omgdi:waypoint x="524.9999999996" y="265.0"></omgdi:waypoint>
+        <omgdi:waypoint x="245.0" y="184.94003496503495"/>
+        <omgdi:waypoint x="245.0" y="265.0"/>
+        <omgdi:waypoint x="524.9999999996" y="265.0"/>
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge bpmnElement="sid-92458A76-FE26-4403-911F-FDBF1B5D9172" id="BPMNEdge_sid-92458A76-FE26-4403-911F-FDBF1B5D9172" flowable:sourceDockerX="20.5" flowable:sourceDockerY="20.5" flowable:targetDockerX="15.0" flowable:targetDockerY="15.0">
-        <omgdi:waypoint x="594.4740821801701" y="85.4731638418079"></omgdi:waypoint>
-        <omgdi:waypoint x="915.0000118873994" y="85.02108614354192"></omgdi:waypoint>
+        <omgdi:waypoint x="594.4740821801701" y="85.4731638418079"/>
+        <omgdi:waypoint x="915.0000118873994" y="85.02108614354192"/>
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge bpmnElement="sid-4C880B58-5CD4-463D-8012-690AAC4D86EB" id="BPMNEdge_sid-4C880B58-5CD4-463D-8012-690AAC4D86EB" flowable:sourceDockerX="50.0" flowable:sourceDockerY="40.0" flowable:targetDockerX="20.5" flowable:targetDockerY="20.5">
-        <omgdi:waypoint x="459.9499999999981" y="85.15090634441087"></omgdi:waypoint>
-        <omgdi:waypoint x="555.439393939394" y="85.43939393939397"></omgdi:waypoint>
+        <omgdi:waypoint x="459.9499999999981" y="85.15090634441087"/>
+        <omgdi:waypoint x="555.439393939394" y="85.43939393939397"/>
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge bpmnElement="sid-06E9C04F-525B-4A4B-AA53-BFB0ADABF149" id="BPMNEdge_sid-06E9C04F-525B-4A4B-AA53-BFB0ADABF149" flowable:sourceDockerX="15.0" flowable:sourceDockerY="15.0" flowable:targetDockerX="20.0" flowable:targetDockerY="20.0">
-        <omgdi:waypoint x="119.94999906759469" y="165.0"></omgdi:waypoint>
-        <omgdi:waypoint x="225.0" y="165.0"></omgdi:waypoint>
+        <omgdi:waypoint x="119.94999906759469" y="165.0"/>
+        <omgdi:waypoint x="225.0" y="165.0"/>
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge bpmnElement="sid-677FF888-CAE0-4FD9-ADDC-3F528A6998A5" id="BPMNEdge_sid-677FF888-CAE0-4FD9-ADDC-3F528A6998A5" flowable:sourceDockerX="50.0" flowable:sourceDockerY="40.0" flowable:targetDockerX="15.0" flowable:targetDockerY="15.0">
-        <omgdi:waypoint x="819.9499999998419" y="265.0"></omgdi:waypoint>
-        <omgdi:waypoint x="930.0" y="265.0"></omgdi:waypoint>
-        <omgdi:waypoint x="930.0" y="99.94993115395111"></omgdi:waypoint>
+        <omgdi:waypoint x="819.9499999998419" y="265.0"/>
+        <omgdi:waypoint x="930.0" y="265.0"/>
+        <omgdi:waypoint x="930.0" y="99.94993115395111"/>
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge bpmnElement="sid-080E9F86-2036-4D9A-A83B-835858202832" id="BPMNEdge_sid-080E9F86-2036-4D9A-A83B-835858202832" flowable:sourceDockerX="20.0" flowable:sourceDockerY="20.0" flowable:targetDockerX="50.0" flowable:targetDockerY="40.0">
-        <omgdi:waypoint x="245.0" y="145.0"></omgdi:waypoint>
-        <omgdi:waypoint x="245.0" y="85.0"></omgdi:waypoint>
-        <omgdi:waypoint x="360.0" y="85.0"></omgdi:waypoint>
+        <omgdi:waypoint x="245.0" y="145.0"/>
+        <omgdi:waypoint x="245.0" y="85.0"/>
+        <omgdi:waypoint x="360.0" y="85.0"/>
       </bpmndi:BPMNEdge>
     </bpmndi:BPMNPlane>
   </bpmndi:BPMNDiagram>

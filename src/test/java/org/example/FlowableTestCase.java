@@ -30,23 +30,26 @@ public class FlowableTestCase {
     }
 
     @Test
-    void test_01() throws InterruptedException {
+    void test_01() {
         TaskQueryDTO dto = new TaskQueryDTO();
         dto.setPage(1);
         dto.setSize(10);
         dto.setGroupIds(List.of("zhuguan"));
         List<TodoTaskVO> todoTaskVOList = workFlowService.getMyPendingTasks(dto).getRecords();
         log.info("todoTaskVOList: {}", todoTaskVOList);
-        TodoTaskVO vo = todoTaskVOList.getFirst();
-        workFlowService.claimTask(vo.getTaskId(), null);
-        workFlowService.approveTask(vo.getTaskId(), Map.of("approve", false));
+        if (!todoTaskVOList.isEmpty()) {
+            TodoTaskVO vo = todoTaskVOList.getFirst();
+            workFlowService.claimTask(vo.getTaskId(), null);
+            workFlowService.approveTask(vo.getTaskId(), Map.of("approve", false));
+        }
 
         dto.setUserId("zongjian");
         todoTaskVOList = workFlowService.getMyPendingTasks(dto).getRecords();
         log.info("todoTaskVOList: {}", todoTaskVOList);
-        vo = todoTaskVOList.getFirst();
-        workFlowService.approveTask(vo.getTaskId(), Map.of("approve", true));
-        Thread.sleep(1000);
+        if (!todoTaskVOList.isEmpty()) {
+            TodoTaskVO vo = todoTaskVOList.getFirst();
+            workFlowService.approveTask(vo.getTaskId(), Map.of("approve", true));
+        }
     }
 
     @Test

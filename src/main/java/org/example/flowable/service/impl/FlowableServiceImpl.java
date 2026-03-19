@@ -45,7 +45,6 @@ public class FlowableServiceImpl implements WorkFlowService {
     private final TaskService taskService;
     private final HistoryService historyService;
 
-
     @Override // 我的申请：基于 HistoricProcessInstanceQuery
     public PageVO<ApplyTaskVO> getMyAppliedTasks(TaskQueryDTO dto) {
         HistoricProcessInstanceQuery query = historyService.createHistoricProcessInstanceQuery()
@@ -67,15 +66,16 @@ public class FlowableServiceImpl implements WorkFlowService {
             vo.setStartTime(inst.getStartTime());
             vo.setEndTime(inst.getEndTime());
             vo.setDuration(inst.getDurationInMillis());
-            vo.setStatus(inst.getEndTime() == null ? "进行中" : "已结束");
             // 获取当前节点 (如果没结束)
             if (inst.getEndTime() == null) {
                 List<Task> tasks = taskService.createTaskQuery().processInstanceId(inst.getId()).list();
                 vo.setCurrNode(tasks.stream()
                         .map(t -> "%s(%s)".formatted(t.getName(), t.getAssignee() != null ? t.getAssignee() : "未签收"))
                         .collect(Collectors.joining(" | ")));
+                vo.setStatus("进行中");
             } else {
                 vo.setCurrNode("流程已结束");
+                vo.setStatus("已完成");
             }
             return vo;
         }).toList();
@@ -119,7 +119,8 @@ public class FlowableServiceImpl implements WorkFlowService {
             vo.setApply(inst.getStartUserId());
             vo.setAssignee(task.getAssignee() != null ? task.getAssignee() : "未签收");
             vo.setTaskId(task.getId());
-            vo.setCurrTask(task.getName());
+            vo.setTaskName(task.getName());
+            vo.setTaskKey(task.getTaskDefinitionKey());
             vo.setCreateTime(task.getCreateTime());
             return vo;
         }).toList();
@@ -164,15 +165,8 @@ public class FlowableServiceImpl implements WorkFlowService {
             vo.setTaskNode(hTask.getName());
             vo.setStartTime(hTask.getCreateTime());
             vo.setEndTime(hTask.getEndTime());
-            // 当前流程进度
-            if (inst.getEndTime() == null) {
-                List<Task> tasks = taskService.createTaskQuery().processInstanceId(inst.getId()).list();
-                vo.setCurrNode(tasks.stream().map(Task::getName).collect(Collectors.joining(",")));
-                vo.setStatus("处理中");
-            } else {
-                vo.setCurrNode("已归档");
-                vo.setStatus("已完成");
-            }
+            vo.setCurrNode("流程已结束");
+            vo.setStatus("已完成");
             return vo;
         }).toList();
         return PageVO.of(voList, total);
