@@ -36,7 +36,7 @@ public class ApplyTaskVO {
     /**
      * 当前节点 (流程当前的进度)
      */
-    private String currNode;
+    private String currTask;
     /**
      * 时长 (毫秒)
      */

@@ -69,12 +69,12 @@ public class FlowableServiceImpl implements WorkFlowService {
             // 获取当前节点 (如果没结束)
             if (inst.getEndTime() == null) {
                 List<Task> tasks = taskService.createTaskQuery().processInstanceId(inst.getId()).list();
-                vo.setCurrNode(tasks.stream()
+                vo.setCurrTask(tasks.stream()
                         .map(t -> "%s(%s)".formatted(t.getName(), t.getAssignee() != null ? t.getAssignee() : "未签收"))
                         .collect(Collectors.joining(" | ")));
                 vo.setStatus("进行中");
             } else {
-                vo.setCurrNode("流程已结束");
+                vo.setCurrTask("流程已结束");
                 vo.setStatus("已完成");
             }
             return vo;
@@ -162,10 +162,9 @@ public class FlowableServiceImpl implements WorkFlowService {
             vo.setProcessName(inst.getProcessDefinitionName());
             vo.setApplyItem(inst.getName());
             vo.setBusinessKey(inst.getBusinessKey());
-            vo.setTaskNode(hTask.getName());
+            vo.setTaskName(hTask.getName());
             vo.setStartTime(hTask.getCreateTime());
             vo.setEndTime(hTask.getEndTime());
-            vo.setCurrNode("流程已结束");
             vo.setStatus("已完成");
             return vo;
         }).toList();

@@ -28,7 +28,7 @@ public class DoneTaskVO {
     /**
      * 任务节点
      */
-    private String taskNode;
+    private String taskName;
     /**
      * 开始时间
      */
@@ -37,10 +37,6 @@ public class DoneTaskVO {
      * 结束时间
      */
     private Date endTime;
-    /**
-     * 当前节点 (流程当前的进度)
-     */
-    private String currNode;
     /**
      * 时长 (毫秒)
      */
